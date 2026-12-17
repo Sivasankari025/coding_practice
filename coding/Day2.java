@@ -76,6 +76,7 @@ public class Main {
         }
     }
 }
+
 //6. Check for a palindrome phrase
 
 import java.util.*;
@@ -96,5 +97,103 @@ public class Main {
             right--;
         }
         System.out.println("Palindrome");
+    }
+}
+
+//7. Encode repeated characters
+public class Main {
+    public static void main(String[] args) {
+        String s = "aaabbcdddd";
+        String result = "";
+        int count = 1;
+        for (int i = 0; i < s.length(); i++) {
+            if (i < s.length() - 1 && s.charAt(i) == s.charAt(i + 1)) {
+                count++;
+            } else {
+                result += s.charAt(i);
+                result += count;
+                count = 1;
+            }
+        }
+        System.out.println(result);
+    }
+}
+
+//8. Censor blocked words
+
+public class Main {
+    public static void main(String[] args) {
+
+        String s = "Deal now, deal later!";
+        String block = "deal";
+
+        String[] words = s.split(" ");
+        String result = "";
+
+        for (int i = 0; i < words.length; i++) {
+
+            String word = words[i];
+            String check = word.replaceAll("[^a-zA-Z]", "");
+
+            if (check.equalsIgnoreCase(block)) {
+                word = word.replace(check, "[CENSORED]");
+            }
+
+            result = result + word + " ";
+        }
+
+        System.out.println(result.trim());
+    }
+}
+
+//9. Rank words by frequency
+public class Main {
+    public static void main(String[] args) {
+        String s = "Error, retry. ERROR! Sent.";
+        s = s.toLowerCase();
+        s = s.replaceAll("[^a-z ]", "");
+        String[] words = s.split("\\s+");
+        for (int i = 0; i < words.length; i++) {
+            int count = 0;
+            for (int k = 0; k < i; k++) {
+                if (words[i].equals(words[k])) {
+                    count++;
+                    break;
+                }
+            }
+            if (count == 0) {
+                count = 1;
+                for (int j = i + 1; j < words.length; j++) {
+                    if (words[i].equals(words[j])) {
+                        count++;
+                    }
+                }
+                System.out.println(words[i] + ": " + count);
+            }
+        }
+    }
+}
+
+//10. Find the longest substring with no repeated characters
+
+public class Main {
+    public static void main(String[] args) {
+        String s = "abcaefbb";
+        String result = "";
+        for (int i = 0; i < s.length(); i++) {
+            String temp = "";
+            for (int j = i; j < s.length(); j++) {
+                char ch = s.charAt(j);
+                if (temp.indexOf(ch) != -1) {
+                    break;
+                }
+                temp = temp + ch;
+            }
+            if (temp.length() > result.length()) {
+                result = temp;
+            }
+        }
+        System.out.println(result);
+        System.out.println("Length: " + result.length());
     }
 }
